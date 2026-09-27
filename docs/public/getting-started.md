@@ -2,7 +2,7 @@
 
 ## インストール
 
-対象はWindows x64です。Microsoft Visual C++ v14の最新x64ランタイムが必要です。未導入の場合は[Microsoft公式の案内](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)からx64版をインストールしてください。ARM64のネイティブ実行には対応していません。
+対象はWindows x64です。Microsoft Visual C++ v14 x64ランタイムが必要です。インストーラーは導入済みのバージョンを確認し、未導入・古い場合はMicrosoft公式から取得して導入を案内します。ネット接続と管理者権限の承認が必要です。ZIP版では[Microsoft公式の案内](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)からx64版を導入してください。ARM64のネイティブ実行には対応していません。
 最低メモリ容量はまだ保証していません。モデル読み込み時には常駐時より多くのメモリを使用します。
 
 ### インストーラー版
@@ -12,7 +12,7 @@ ZIP版とインストーラー版を同じリリースページで配布して�
 1. Releasesから `gourdy-0.7.61-windows-x64-setup.exe` と `SHA256SUMS.txt` を取得します。
 2. PowerShellの `Get-FileHash .\gourdy-0.7.61-windows-x64-setup.exe -Algorithm SHA256` でハッシュを照合します。
 3. 起動中のGourdyをトレイから終了し、インストーラーを実行します。インストール先はユーザーのLocalAppData配下が初期値で、変更できます。
-4. スタートメニューの「Gourdy」から起動します。0.7.6では実行環境のみ同梱し、モデルは別途取得します。Visual C++ランタイムは上記の前提条件です。
+4. スタートメニューの「Gourdy」から起動します。ランタイムの導入で再起動を求められた場合は、Windowsを再起動してから起動してください。実行環境のみ同梱し、モデルは別途取得します。
 5. Windowsのマイクアクセスを許可し、歯車の「操作」でマイクを選びます。
 
 コード署名はありません。提供元とハッシュを確認してください。自動更新には対応していません。次版のインストーラーで同じ場所へ更新します。

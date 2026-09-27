@@ -1,16 +1,17 @@
 # 配布とリリース
 
-現在の配布版は **0.7.63（プレリリース）** です。
-[GitHub Releases](https://github.com/aToy0m0/gourdy/releases/tag/v0.7.63) でWindows x64用ZIP、インストーラーと対応ソースを配布しています。
+現在の配布版は **0.7.64（プレリリース）** です。
+[GitHub Releases](https://github.com/aToy0m0/gourdy/releases/tag/v0.7.64) でWindows x64用ZIP、インストーラーと対応ソースを配布しています。
 
 ## 配布物
 
-- `gourdy-0.7.63-windows-x64-setup.exe`：ユーザー単位のインストーラー。実行環境を同梱し、スタートメニューへ登録。
-- `gourdy-0.7.63-windows-x64.zip`：アプリ、依存ランタイム、公開ドキュメント、ライセンス。
-- `gourdy-0.7.63-corresponding-sources.zip`：FFmpeg、Moonshine内Eigen、ONNX Runtime用Eigen、certifi、tqdmの対応ソース、FFmpegビルド手順と取得物のハッシュ。
+- `gourdy-0.7.64-windows-x64-setup.exe`：ユーザー単位のインストーラー。実行環境を同梱し、スタートメニューへ登録。
+- `gourdy-0.7.64-windows-x64.zip`：アプリ、依存ランタイム、公開ドキュメント、ライセンス。
+- `gourdy-0.7.64-corresponding-sources.zip`：FFmpeg、Moonshine内Eigen、ONNX Runtime用Eigen、certifi、tqdmの対応ソース、FFmpegビルド手順と取得物のハッシュ。
 - `SHA256SUMS.txt`：公開済み配布物のSHA256。
 
 ZIP版は全体を展開してGourdy.exeを起動します。Microsoft Visual C++ v14 x64ランタイムが必要です。
+インストーラーはv14 x64の導入状況とバージョンを確認し、必要な場合だけMicrosoft公式のインストーラーを取得します。Microsoftの署名を検証してから起動し、導入完了後にも検出を行います。通信・署名・導入の失敗やキャンセルではGourdyの導入を中止します。必要なランタイムがない場合、サイレント導入は終了コード1603で停止するため、通常のインストーラーで導入するか先にランタイムを用意してください。共有ランタイムはGourdyのアンインストールでは削除しません。
 追加のコマンドモデルは同梱せず、有効化したときに取得します。
 
 ## 作成
@@ -20,7 +21,7 @@ npm test
 npm run test:nlp
 npm run dist -- --config.directories.output=dist-staged
 npm run release:zip
-Expand-Archive release/gourdy-0.7.63-windows-x64.zip -DestinationPath dist-installer-input
+Expand-Archive release/gourdy-0.7.64-windows-x64.zip -DestinationPath dist-installer-input
 npm run dist:installer -- --prepackaged dist-installer-input --config.directories.output=dist-installer
 ```
 
